@@ -3,16 +3,24 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { join } from 'path';
+import { existsSync } from 'fs';
 import type { NextFunction, Request, Response } from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
+
   app.enableCors({
-    origin: ['http://localhost:5173'],
+    origin: [
+      'http://localhost:5173',
+      process.env.FRONTEND_URL, // Add your Vercel URL in Render Environment Variables
+    ].filter(Boolean),
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
   });
+
+  app.setGlobalPrefix('api');
+
   const config = new DocumentBuilder()
     .setTitle('Ecommerce API')
     .setDescription('The ecommerce API description')
@@ -21,22 +29,26 @@ async function bootstrap() {
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
-  app.setGlobalPrefix('api');
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    if (
-      req.method === 'GET' &&
-      !req.path.startsWith('/api') &&
-      !req.path.includes('.')
-    ) {
-      res.sendFile(join(process.cwd(), '..', 'frontend', 'dist', 'index.html'));
-      return;
-    }
 
-    next();
-  });
+  // Only serve local frontend build if the folder exists (avoids ENOENT when frontend is on Vercel)
+  const frontendIndex = join(process.cwd(), '..', 'frontend', 'dist', 'index.html');
+  if (existsSync(frontendIndex)) {
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (
+        req.method === 'GET' &&
+        !req.path.startsWith('/api') &&
+        !req.path.includes('.')
+      ) {
+        res.sendFile(frontendIndex);
+        return;
+      }
+      next();
+    });
+  }
+
   const port = process.env.PORT ?? 3000;
-  await app.listen(port);
-  console.log(`Frontend: http://localhost:${port}/`);
+  await app.listen(port, '0.0.0.0');
+  console.log(`Server running on port ${port}`);
 }
 bootstrap().catch((error: unknown) => {
   const code =
