@@ -5,6 +5,8 @@ import { User } from './entities/user.entity';
 import { Product } from '../products/entities/product.entity';
 import { Order } from '../orders/entities/order.entity';
 import { UpdateProductDto } from '../products/dto/update-products.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
+import { ConflictException } from '@nestjs/common';
 
 @Injectable()
 export class AdminService {
@@ -49,6 +51,17 @@ export class AdminService {
   async updateProduct(id: string, dto: UpdateProductDto) {
     const product = await this.productRepository.findOneBy({ id });
     if (!product) throw new NotFoundException('Product not found');
+    if (dto.price !== undefined) dto.price = Number(dto.price);
+    if (dto.variant) {
+      dto.variant = dto.variant.map((variant) => ({
+        ...variant,
+        color: String(variant.color ?? 'Default').trim() || 'Default',
+        size: String(variant.size ?? '').trim(),
+        stock: Number.isFinite(Number(variant.stock))
+          ? Number(variant.stock)
+          : 0,
+      }));
+    }
     this.productRepository.merge(product, dto);
     return this.productRepository.save(product);
   }
@@ -56,6 +69,40 @@ export class AdminService {
   async deleteProduct(id: string) {
     const product = await this.productRepository.findOneBy({ id });
     if (!product) throw new NotFoundException('Product not found');
-    await this.productRepository.remove(product);
+    try {
+      await this.productRepository.remove(product);
+    } catch (error) {
+      throw new ConflictException(
+        'Product could not be deleted because of a database constraint.',
+      );
+    }
+  }
+
+  getAllUsers() {
+    return this.userRepository.find({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        isActive: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      order: { createdAt: 'DESC' },
+    });
+  }
+
+  async updateUser(id: string, dto: UpdateUserDto) {
+    const user = await this.userRepository.findOneBy({ id });
+    if (!user) throw new NotFoundException('User not found');
+    this.userRepository.merge(user, dto);
+    return this.userRepository.save(user);
+  }
+
+  async deleteUser(id: string) {
+    const user = await this.userRepository.findOneBy({ id });
+    if (!user) throw new NotFoundException('User not found');
+    await this.userRepository.remove(user);
   }
 }

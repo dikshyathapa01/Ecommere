@@ -23,7 +23,7 @@ export class ShoppingCartItem {
   @Column('uuid')
   productId!: string;
 
-  @ManyToOne(() => Product, { eager: false })
+  @ManyToOne(() => Product, { eager: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'productId' })
   product!: Product;
 

@@ -7,16 +7,26 @@ import { MulterModule } from '@nestjs/platform-express';
 import { Upload } from './upload.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import config from 'config/config';
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([Upload]),
     MulterModule.register({
       storage: multer.memoryStorage(),
-      limits: { fileSize: 5 * 1024 * 1024 }, //5MB limit
-      fileFilter: (req, file, cb) => {
-        const allowedMimes = ['image/jpeg', 'image/png', 'image/gif'];
-        const isAllowed = allowedMimes.includes(file.mimetype);
-        cb(isAllowed ? null : new Error('Invalid file type'), isAllowed);
+      limits: { fileSize: 5 * 1024 * 1024 },
+      fileFilter: (_req, file, cb) => {
+        const allowedMimes = [
+          'image/jpeg',
+          'image/png',
+          'image/gif',
+          'image/webp',
+        ];
+        cb(
+          allowedMimes.includes(file.mimetype)
+            ? null
+            : new Error('Invalid file type'),
+          allowedMimes.includes(file.mimetype),
+        );
       },
     }),
   ],

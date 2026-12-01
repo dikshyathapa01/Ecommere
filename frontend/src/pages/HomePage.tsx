@@ -3,7 +3,7 @@ import { productsApi, categoriesApi, type Product, type Category } from '../api'
 import ProductCard from '../components/ProductCard'
 import ProductModal from '../components/ProductModal'
 import { PageLoader } from '../components/LoadingSpinner'
-import { Search, TrendingUp, Zap } from 'lucide-react'
+import { Search, TrendingUp } from 'lucide-react'
 
 interface HomePageProps {
   searchQuery?: string
@@ -59,25 +59,22 @@ export default function HomePage({ searchQuery = '' }: HomePageProps) {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-indigo-700 via-indigo-600 to-purple-600 text-white">
+      <section className="bg-sand-200 border-b border-sand-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-indigo-200 text-sm mb-3 font-medium">
-              <Zap size={16} className="fill-indigo-300 text-indigo-300" />
-              Nepal's Favourite Online Store
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-4">
-              Shop the Best,<br />
-              <span className="text-indigo-200">Delivered to You</span>
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-pistachio-dark mb-4">Curated for everyday life</p>
+            <h1 className="text-5xl sm:text-6xl font-bold leading-[0.95] mb-5 text-olive">
+              Considered goods,<br />
+              <span className="italic text-pistachio-dark">chosen with care.</span>
             </h1>
-            <p className="text-indigo-100 text-lg mb-8 leading-relaxed">
-              Discover thousands of products with fast delivery across Nepal. Pay securely with Khalti.
+            <p className="text-olive-muted text-lg mb-8 leading-relaxed max-w-xl">
+              Discover a quiet edit of dependable products for home and life.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1 max-w-sm">
                 <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
-                  className="w-full pl-10 pr-4 py-3 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 shadow-lg"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-sand-300 bg-sand-50 text-olive text-sm focus:outline-none focus:ring-2 focus:ring-pistachio/40"
                   placeholder="Search for products..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -88,34 +85,17 @@ export default function HomePage({ searchQuery = '' }: HomePageProps) {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-5 flex flex-wrap gap-8 justify-center sm:justify-start">
-          {[
-            { label: 'Products', value: products.length.toString() },
-            { label: 'Free Delivery', value: '✓' },
-            { label: 'Secure Payment', value: 'Khalti' },
-            { label: 'Support', value: '24/7' },
-          ].map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="text-xl font-bold text-indigo-600">{s.value}</div>
-              <div className="text-xs text-gray-500 mt-0.5">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Category Filters */}
       {categories.length > 0 && (
-        <section className="bg-white border-b sticky top-16 z-30">
+        <section className="bg-sand-100 border-b border-sand-300 sticky top-16 z-30">
           <div className="max-w-7xl mx-auto px-4 py-3 overflow-x-auto">
             <div className="flex items-center gap-2 pb-1">
               <button
                 onClick={() => setSelectedCategory('all')}
                 className={`flex-shrink-0 px-4 py-1.5 text-sm rounded-full border transition font-medium ${
                   selectedCategory === 'all'
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600'
+                    ? 'bg-pistachio text-olive border-pistachio'
+                    : 'border-sand-300 text-olive-muted hover:border-pistachio hover:text-olive'
                 }`}
               >
                 All
@@ -126,8 +106,8 @@ export default function HomePage({ searchQuery = '' }: HomePageProps) {
                   onClick={() => setSelectedCategory(String(cat.id))}
                   className={`flex-shrink-0 px-4 py-1.5 text-sm rounded-full border transition font-medium ${
                     selectedCategory === String(cat.id)
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600'
+                      ? 'bg-pistachio text-olive border-pistachio'
+                      : 'border-sand-300 text-olive-muted hover:border-pistachio hover:text-olive'
                   }`}
                 >
                   {cat.name}
@@ -142,12 +122,12 @@ export default function HomePage({ searchQuery = '' }: HomePageProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
-            <TrendingUp size={20} className="text-indigo-600" />
-            <h2 className="text-xl font-bold text-gray-900">
+            <TrendingUp size={20} className="text-pistachio-dark" />
+            <h2 className="text-2xl font-bold text-olive">
               {search ? `Results for "${search}"` : 'Featured Products'}
             </h2>
           </div>
-          <span className="text-sm text-gray-500">{filtered.length} products</span>
+          <span className="text-sm text-olive-muted">{filtered.length} pieces</span>
         </div>
 
         {filtered.length === 0 ? (
@@ -160,7 +140,7 @@ export default function HomePage({ searchQuery = '' }: HomePageProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
             {filtered.map((product) => (
               <ProductCard
                 key={product.id}

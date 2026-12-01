@@ -21,8 +21,8 @@ export default function CartPage() {
       navigate('/login', { state: { from: { pathname: '/cart' } } })
       return
     }
-    if (!shippingAddress || shippingAddress.length < 10) {
-      toast.error('Please enter a valid shipping address (min 10 characters)')
+    if (!shippingAddress.trim() || shippingAddress.trim().length < 3) {
+      toast.error('Please enter a valid shipping address (min 3 characters)')
       return
     }
     if (items.length === 0) {
@@ -158,12 +158,12 @@ export default function CartPage() {
                   <textarea
                     rows={3}
                     className="input-field resize-none"
-                    placeholder="Street, City, District, Nepal (minimum 10 characters)"
+                    placeholder="Street, City, District, Nepal (minimum 3 characters)"
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                   />
                   <p className="text-xs text-gray-400 mt-1">
-                    {shippingAddress.length}/10 min characters
+                    {shippingAddress.trim().length}/3 min characters
                   </p>
                 </div>
                 {user && (
@@ -185,7 +185,7 @@ export default function CartPage() {
               <div className="mt-4">
                 <button
                   onClick={handleKhaltiCheckout}
-                  disabled={loading || shippingAddress.length < 10}
+                  disabled={loading || shippingAddress.trim().length < 3}
                   className="btn-khalti w-full py-3 text-base"
                 >
                   {loading ? (

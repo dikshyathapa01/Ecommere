@@ -46,7 +46,7 @@ function AppContent() {
             element={
               <div className="flex items-center justify-center min-h-[60vh] text-center px-4">
                 <div>
-                  <h1 className="text-6xl font-extrabold text-gray-200 mb-4">404</h1>
+                  <h1 className="text-6xl font-extrabold text-gray-200 mb-4">                  404</h1>
                   <p className="text-gray-600 text-lg font-medium">Page not found</p>
                   <a href="/" className="mt-6 btn-primary inline-block">Go Home</a>
                 </div>
@@ -58,15 +58,15 @@ function AppContent() {
 
       {/* Footer */}
       {!hideNav && (
-        <footer className="bg-gray-900 text-gray-400 text-sm">
+        <footer className="bg-sand-200 border-t border-sand-300 text-olive-muted text-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
             <div className="grid sm:grid-cols-3 gap-8 mb-8">
               <div>
-                <h4 className="text-white font-semibold mb-3">ShopNepal</h4>
+                <h4 className="text-olive font-serif text-lg mb-3">ShopNepal</h4>
                 <p className="text-sm leading-relaxed">Nepal's trusted e-commerce platform. Shop thousands of products with secure Khalti payments.</p>
               </div>
               <div>
-                <h4 className="text-white font-semibold mb-3">Quick Links</h4>
+                <h4 className="text-olive font-serif text-lg mb-3">Quick Links</h4>
                 <ul className="space-y-1.5">
                   <li><a href="/" className="hover:text-white transition">Home</a></li>
                   <li><a href="/cart" className="hover:text-white transition">Cart</a></li>
@@ -74,16 +74,15 @@ function AppContent() {
                 </ul>
               </div>
               <div>
-                <h4 className="text-white font-semibold mb-3">Payment</h4>
-                <div className="flex items-center gap-2 bg-[#5C2D91] text-white px-4 py-2 rounded-lg w-fit">
+                <h4 className="text-olive font-serif text-lg mb-3">Payment</h4>
+                <div className="flex items-center gap-2 bg-pistachio text-olive px-4 py-2 rounded-xl w-fit">
                   <span className="font-bold">K</span>
-                  <span>Khalti Secure</span>
+                  <span>Khalti</span>
                 </div>
-                <p className="text-xs mt-2">Sandbox mode: Use test credentials</p>
               </div>
             </div>
-            <div className="border-t border-gray-800 pt-6 text-center text-xs">
-              © {new Date().getFullYear()} ShopNepal. Built with NestJS + React + Khalti Sandbox.
+            <div className="border-t border-sand-300 pt-6 text-center text-xs">
+              © {new Date().getFullYear()} ShopNepal
             </div>
           </div>
         </footer>

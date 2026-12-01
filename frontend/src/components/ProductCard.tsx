@@ -2,14 +2,11 @@ import { ShoppingCart, Star, Eye } from 'lucide-react'
 import { useCart } from '../store'
 import type { Product } from '../api'
 
-const CLOUDINARY_BASE = 'https://res.cloudinary.com/dtwp4lemc/image/upload/'
-
 function getImageUrl(imageIds: string[]) {
   if (!imageIds || imageIds.length === 0) return null
   const id = imageIds[0]
   if (id.startsWith('http')) return id
-  if (id.startsWith('/')) return id
-  return `${CLOUDINARY_BASE}${id}`
+  return null
 }
 
 function formatNPR(price: number) {
@@ -49,7 +46,7 @@ export default function ProductCard({ product, onViewDetail }: ProductCardProps)
     <div className="card group flex flex-col">
       {/* Image */}
       <div
-        className="relative bg-gray-100 overflow-hidden cursor-pointer"
+        className="relative bg-sand-200 overflow-hidden cursor-pointer"
         style={{ aspectRatio: '4/3' }}
         onClick={() => onViewDetail(product)}
       >
@@ -57,7 +54,7 @@ export default function ProductCard({ product, onViewDetail }: ProductCardProps)
           <img
             src={imgUrl}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             loading="lazy"
           />
         ) : (
@@ -76,7 +73,7 @@ export default function ProductCard({ product, onViewDetail }: ProductCardProps)
         </div>
         {/* Brand badge */}
         {product.brand && (
-          <span className="absolute top-2 left-2 badge bg-white/90 text-gray-600 shadow-sm text-xs">
+          <span className="absolute top-2 left-2 badge bg-sand-50/90 text-olive-muted border border-sand-300 text-xs">
             {product.brand}
           </span>
         )}
@@ -100,8 +97,8 @@ export default function ProductCard({ product, onViewDetail }: ProductCardProps)
         {product.variant && product.variant.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {product.variant.slice(0, 3).map((v, i) => (
-              <span key={i} className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">
-                {v.color} / {v.size}
+              <span key={i} className="text-xs px-2 py-0.5 bg-sand-200 text-olive-muted rounded-full">
+                {v.color}{v.size ? ` / ${v.size}` : ''}
               </span>
             ))}
             {product.variant.length > 3 && (
@@ -113,11 +110,11 @@ export default function ProductCard({ product, onViewDetail }: ProductCardProps)
         )}
 
         <div className="flex items-center justify-between mt-auto pt-2">
-          <span className="text-lg font-bold text-gray-900">{formatNPR(product.price)}</span>
+          <span className="text-lg font-bold text-olive">{formatNPR(product.price)}</span>
           <button
             onClick={() => addToCart(product.id)}
             disabled={!inStock}
-            className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-200 disabled:text-gray-400 text-white text-sm font-medium px-3 py-1.5 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 bg-pistachio hover:bg-pistachio-dark disabled:bg-sand-300 disabled:text-olive-muted text-olive text-sm font-medium px-4 py-2 rounded-xl transition-colors"
           >
             <ShoppingCart size={15} />
             Add

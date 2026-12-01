@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../store'
 import { Mail, Lock, Package, Eye, EyeOff } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { authApi } from '../api'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -20,7 +21,8 @@ export default function LoginPage() {
     try {
       await login(email, password)
       toast.success('Welcome back!')
-      navigate(from, { replace: true })
+      const { data: profile } = await authApi.me()
+      navigate(profile.role === 'admin' ? '/admin' : (from === '/' ? '/' : from), { replace: true })
     } catch (err: any) {
       const msg = err.response?.data?.message
       toast.error(msg || 'Invalid email or password')

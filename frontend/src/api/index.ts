@@ -7,7 +7,6 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Attach JWT token to every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
@@ -16,7 +15,6 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Auto-logout on 401
 api.interceptors.response.use(
   (res) => res,
   (err) => {
@@ -28,8 +26,6 @@ api.interceptors.response.use(
     return Promise.reject(err)
   },
 )
-
-// ── Auth ──────────────────────────────────────────────────────────────────────
 export const authApi = {
   register: (data: {
     name: string
@@ -95,10 +91,37 @@ export interface AdminStats {
   totalRevenue: number
 }
 
+export interface AdminUser {
+  id: string
+  name: string
+  email: string
+  role: 'user' | 'admin'
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export const adminApi = {
   stats: () => api.get<AdminStats>('/admin/dashboard'),
   products: () => api.get<Product[]>('/admin/products'),
   orders: () => api.get<Order[]>('/admin/orders'),
+  users: () => api.get<AdminUser[]>('/admin/users'),
+  updateProduct: (id: string, product: Omit<CreateProductInput, 'images'> & { images?: File[] }) => {
+    const formData = new FormData()
+    formData.append('name', product.name)
+    formData.append('price', String(product.price))
+    formData.append('description', product.description)
+    formData.append('brand', product.brand)
+    formData.append('category', product.category)
+    formData.append('variant', JSON.stringify(product.variant))
+    product.images?.forEach((image) => formData.append('images', image))
+    return api.patch<Product>(`/admin/products/${id}`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+  },
+  updateUser: (id: string, data: { role?: 'user' | 'admin'; isActive?: boolean }) =>
+    api.patch<AdminUser>(`/admin/users/${id}`, data),
+  deleteUser: (id: string) => api.delete(`/admin/users/${id}`),
   deleteProduct: (id: string) => api.delete(`/admin/products/${id}`),
 }
 

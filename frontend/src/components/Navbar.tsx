@@ -21,16 +21,16 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <header className="sticky top-0 z-50 bg-sand-100/95 backdrop-blur border-b border-sand-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Package size={18} className="text-white" />
+            <div className="w-8 h-8 bg-pistachio rounded-lg flex items-center justify-center">
+              <Package size={18} className="text-olive" />
             </div>
-            <span className="text-xl font-bold text-gray-900">
-              Shop<span className="text-indigo-600">Nepal</span>
+            <span className="text-xl font-bold font-serif text-olive">
+              Shop<span className="text-pistachio-dark">Nepal</span>
             </span>
           </Link>
 
@@ -39,7 +39,7 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
             <div className="relative w-full">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
-                className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition"
+                className="w-full pl-9 pr-4 py-2 text-sm border border-sand-300 rounded-full bg-sand-50 focus:outline-none focus:ring-2 focus:ring-pistachio/40 transition"
                 placeholder="Search products..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -52,11 +52,11 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
             {/* Cart */}
             <Link
               to="/cart"
-              className="relative p-2 rounded-lg hover:bg-gray-100 transition text-gray-700"
+              className="relative p-2 rounded-lg hover:bg-sand-200 transition text-olive"
             >
               <ShoppingCart size={22} />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">
+                <span className="absolute -top-1 -right-1 bg-pistachio-dark text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">
                   {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
@@ -67,7 +67,7 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
               <div className="hidden sm:flex items-center gap-1">
                 <Link
                   to="/orders"
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-olive-muted hover:bg-sand-200 rounded-lg transition"
                 >
                   <Package size={16} />
                   Orders
@@ -75,14 +75,14 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
                 {user?.role === 'admin' && (
                   <Link
                     to="/admin"
-                    className="px-3 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                    className="px-3 py-1.5 text-sm text-pistachio-dark hover:bg-pistachio-pale rounded-lg transition"
                   >
                     Admin
                   </Link>
                 )}
                 <button
                   onClick={() => { logout(); navigate('/') }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-olive-muted hover:bg-sand-200 hover:text-red-600 rounded-lg transition"
                 >
                   <LogOut size={16} />
                   {user?.name?.split(' ')[0]}
@@ -90,10 +90,10 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
               </div>
             ) : (
               <div className="hidden sm:flex items-center gap-2">
-                <Link to="/login" className="text-sm text-gray-600 hover:text-indigo-600 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition">
+                <Link to="/login" className="text-sm text-olive-muted hover:text-olive px-3 py-1.5 rounded-lg hover:bg-sand-200 transition">
                   Login
                 </Link>
-                <Link to="/register" className="text-sm bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700 transition">
+                <Link to="/register" className="text-sm bg-pistachio text-olive px-4 py-2 rounded-xl hover:bg-pistachio-dark transition">
                   Sign up
                 </Link>
               </div>
@@ -114,7 +114,7 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
-              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition"
+              className="w-full pl-9 pr-4 py-2 text-sm border border-sand-300 rounded-full bg-sand-50 focus:outline-none focus:ring-2 focus:ring-pistachio/40 transition"
               placeholder="Search products..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
@@ -125,7 +125,7 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="sm:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+        <div className="sm:hidden border-t border-sand-300 bg-sand-100 px-4 py-3 space-y-1">
           {isAuthenticated ? (
             <>
               <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700">
@@ -144,8 +144,8 @@ export default function Navbar({ onSearch, searchValue = '' }: NavbarProps) {
             </>
           ) : (
             <>
-              <Link to="/login" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">Login</Link>
-              <Link to="/register" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm text-indigo-600 font-medium hover:bg-indigo-50 rounded-lg">Sign up</Link>
+              <Link to="/login" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm text-olive-muted hover:bg-sand-200 rounded-lg">Login</Link>
+              <Link to="/register" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm text-pistachio-dark font-medium hover:bg-pistachio-pale rounded-lg">Sign up</Link>
             </>
           )}
         </div>

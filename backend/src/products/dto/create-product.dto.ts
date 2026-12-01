@@ -1,21 +1,32 @@
 import {
   IsString,
   IsNumber,
+  IsInt,
+  Min,
   ValidateNested,
   IsNotEmpty,
   IsOptional,
   IsArray,
   IsIn,
+  ArrayMinSize,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 
-class VariantDto {
+export class VariantDto {
   @IsString()
+  @IsNotEmpty()
   color!: string;
+  @IsOptional()
   @IsString()
   size!: string;
-  @IsNumber()
+  @IsInt()
+  @Min(0)
   @Type(() => Number)
+  @Transform(({ value }) => {
+    if (value === null || value === undefined || value === '') return 0;
+    const stock = Number(value);
+    return Number.isFinite(stock) ? stock : 0;
+  })
   stock!: number;
 }
 export class CreateProductDto {
@@ -24,6 +35,7 @@ export class CreateProductDto {
   name!: string;
   @IsNotEmpty()
   @IsNumber()
+  @Min(0.01)
   @Type(() => Number)
   price!: number;
   @IsNotEmpty()
@@ -37,6 +49,8 @@ export class CreateProductDto {
   @IsIn(['electronics', 'cloth', 'phones', 'speakers'])
   category?: string;
   @IsNotEmpty()
+  @IsArray()
+  @ArrayMinSize(1)
   @ValidateNested({ each: true })
   @Type(() => VariantDto)
   @Transform(({ value }) => {

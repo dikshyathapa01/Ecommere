@@ -28,7 +28,7 @@ export default () => ({
   },
   khalti: {
     secretKey: process.env.KHALTI_SECRET_KEY || '',
-    baseUrl: process.env.KHALTI_BASE_URL || 'https://khalti.com/api/v2',
+    baseUrl: process.env.KHALTI_BASE_URL || 'https://dev.khalti.com/api/v2',
     callbackBaseUrl:
       process.env.KHALTI_CALLBACK_BASE_URL ||
       process.env.FRONTEND_URL ||

@@ -8,9 +8,14 @@ import { Order } from '../orders/entities/order.entity';
 import { UsersModule } from './users.module';
 import { AuthGuard } from './auth/auth.guard';
 import { RolesGuard } from './auth/roles.guard';
+import { UploadModule } from '../upload/upload.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User, Product, Order]), UsersModule],
+  imports: [
+    TypeOrmModule.forFeature([User, Product, Order]),
+    UsersModule,
+    UploadModule,
+  ],
   controllers: [AdminController],
   providers: [AdminService, AuthGuard, RolesGuard],
 })

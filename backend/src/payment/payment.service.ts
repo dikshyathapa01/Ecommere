@@ -153,8 +153,13 @@ export class PaymentsService {
       callbackBaseUrl: string;
     };
 
-    if (!khalti.secretKey) {
-      throw new BadGatewayException('KHALTI_SECRET_KEY is not configured');
+    if (
+      !khalti.secretKey ||
+      khalti.secretKey === 'your-sandbox-test-secret-key'
+    ) {
+      throw new BadGatewayException(
+        'KHALTI_SECRET_KEY must contain a Khalti sandbox secret key',
+      );
     }
 
     const payload = {

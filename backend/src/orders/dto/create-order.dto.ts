@@ -23,7 +23,7 @@ export class CreateOrderDto {
 
   @IsString()
   @IsNotEmpty()
-  @MinLength(10)
+  @MinLength(3)
   shippingAddress!: string;
 
   @IsString()

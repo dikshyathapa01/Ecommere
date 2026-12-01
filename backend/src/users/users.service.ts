@@ -100,11 +100,15 @@ export class UsersService {
     // Find the user and select password explicitly
     const user = await this.userRepository.findOne({
       where: { email },
-      select: ['id', 'email', 'password', 'role'],
+      select: ['id', 'email', 'password', 'role', 'isActive'],
     });
 
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
+    }
+
+    if (!user.isActive) {
+      throw new UnauthorizedException('Account is suspended');
     }
 
     // Compare provided password with hashed password

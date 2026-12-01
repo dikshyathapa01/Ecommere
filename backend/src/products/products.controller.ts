@@ -8,7 +8,9 @@ import {
   Param,
   UseInterceptors,
   UploadedFiles,
+  Req,
 } from '@nestjs/common';
+import type { Request } from 'express';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -28,7 +30,27 @@ export class ProductsController {
   addProduct(
     @Body() productBody: CreateProductDto,
     @UploadedFiles() files: Express.Multer.File[] = [],
+    @Req() request?: Request,
   ) {
+    const rawVariant =
+      (request?.body as { variant?: unknown } | undefined)?.variant ??
+      (productBody as unknown as { variant?: unknown }).variant;
+    if (typeof rawVariant === 'string') {
+      try {
+        productBody.variant = JSON.parse(
+          rawVariant,
+        ) as CreateProductDto['variant'];
+      } catch {
+        productBody.variant = [];
+      }
+    } else if (Array.isArray(rawVariant)) {
+      productBody.variant = rawVariant as CreateProductDto['variant'];
+    }
+    productBody.variant = (productBody.variant || []).map((variant) => ({
+      color: String(variant.color ?? '').trim(),
+      size: String(variant.size ?? '').trim(),
+      stock: Number(variant.stock),
+    }));
     if (files.length > 0) {
       return this.uploadService
         .uploadMultipleImages(files)

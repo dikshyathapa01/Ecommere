@@ -7,7 +7,16 @@ export class Product {
   id!: string;
   @Column()
   name!: string;
-  @Column()
+  @Column({
+    type: 'decimal',
+    precision: 12,
+    scale: 2,
+    default: 0,
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string) => Number(value),
+    },
+  })
   price!: number;
   @Column()
   description!: string;

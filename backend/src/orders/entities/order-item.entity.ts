@@ -17,7 +17,7 @@ export class OrderItem {
   quantity: number;
   @Column('decimal')
   price: number;
-  @ManyToOne(() => Product, (product) => product.id)
+  @ManyToOne(() => Product, (product) => product.id, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'productId' })
   product: Product;
   @ManyToOne(() => Order, (order) => order.orderItems)

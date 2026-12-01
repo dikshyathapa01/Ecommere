@@ -1,17 +1,29 @@
-//import { IsOptional, IsString, IsNumber, MinLength } from 'class-validator';
 import { CreateProductDto } from './create-product.dto';
 import { PartialType } from '@nestjs/mapped-types';
-//  export class UpdateProductDto {
-//   @IsOptional()
-//   @IsString()
-//   @MinLength(2)
-//   name?: string;
-//   @IsOptional()
-//   @IsNumber()
-//   price?: number;
-//   @IsOptional()
-//   @IsString()
-//   @MinLength(5)
-//   description?: string;
-//  }
-export class UpdateProductDto extends PartialType(CreateProductDto) {}
+import {
+  ArrayMinSize,
+  IsArray,
+  IsOptional,
+  ValidateNested,
+} from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { VariantDto } from './create-product.dto';
+
+export class UpdateProductDto extends PartialType(CreateProductDto) {
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @ValidateNested({ each: true })
+  @Type(() => VariantDto)
+  @Transform(({ value }) => {
+    if (typeof value === 'string') {
+      try {
+        return JSON.parse(value);
+      } catch {
+        return value;
+      }
+    }
+    return value;
+  })
+  variant?: VariantDto[];
+}

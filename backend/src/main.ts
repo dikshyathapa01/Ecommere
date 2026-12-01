@@ -3,6 +3,8 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { join } from 'path';
+import type { NextFunction, Request, Response } from 'express';
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
@@ -20,7 +22,7 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
   app.setGlobalPrefix('api');
-  app.use((req, res, next) => {
+  app.use((req: Request, res: Response, next: NextFunction) => {
     if (
       req.method === 'GET' &&
       !req.path.startsWith('/api') &&
@@ -36,4 +38,18 @@ async function bootstrap() {
   await app.listen(port);
   console.log(`Frontend: http://localhost:${port}/`);
 }
-bootstrap();
+bootstrap().catch((error: unknown) => {
+  const code =
+    typeof error === 'object' && error !== null
+      ? (error as { code?: unknown }).code
+      : undefined;
+
+  if (code === 'EADDRINUSE') {
+    console.error(
+      `Port ${process.env.PORT ?? 3000} is already in use. Stop the existing backend process and try again.`,
+    );
+  } else {
+    console.error('Backend startup failed:', error);
+  }
+  process.exitCode = 1;
+});

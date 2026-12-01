@@ -40,7 +40,12 @@ export default function CreateProductPage() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (variants.some((variant) => !variant.color.trim() || !variant.size.trim() || variant.stock < 0)) {
+    if (variants.some((variant) =>
+      !variant.color.trim() ||
+      (variants.length > 1 && !variant.size.trim()) ||
+      !Number.isInteger(variant.stock) ||
+      variant.stock < 0,
+    )) {
       toast.error('Complete all variants before publishing')
       return
     }
@@ -68,16 +73,16 @@ export default function CreateProductPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-sand-100 py-8">
       <div className="max-w-4xl mx-auto px-4">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-indigo-600 mb-6">
           <ArrowLeft size={16} /> Back to shop
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900">Create Product</h1>
+        <h1 className="text-4xl font-bold text-olive">Create Product</h1>
         <p className="text-gray-500 mt-1 mb-6">Choose a product section and add its details.</p>
 
         <form onSubmit={submit} className="space-y-5">
-          <section className="bg-white rounded-xl border p-6">
+          <section className="bg-sand-50 rounded-2xl border border-sand-300 p-6">
             <h2 className="font-semibold text-gray-900 mb-4">Product section</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {categories.map((category) => (
@@ -98,7 +103,7 @@ export default function CreateProductPage() {
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border p-6 space-y-4">
+          <section className="bg-sand-50 rounded-2xl border border-sand-300 p-6 space-y-4">
             <h2 className="font-semibold text-gray-900">Product details</h2>
             <div className="grid md:grid-cols-2 gap-4">
               <label>
@@ -120,7 +125,7 @@ export default function CreateProductPage() {
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border p-6">
+          <section className="bg-sand-50 rounded-2xl border border-sand-300 p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-semibold text-gray-900">Images and variants</h2>
               <label className="btn-secondary cursor-pointer inline-flex items-center gap-2">
@@ -131,15 +136,17 @@ export default function CreateProductPage() {
             {images.length > 0 && <p className="text-sm text-gray-500 mb-4">{images.length} image(s) selected</p>}
             <div className="space-y-3">
               {variants.map((variant, index) => (
-                <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto] gap-3 items-end">
+                <div key={index} className={`grid ${variants.length > 1 ? 'grid-cols-[1fr_1fr_1fr_auto]' : 'grid-cols-[1fr_1fr_auto]'} gap-3 items-end`}>
                   <label>
                     <span className="block text-xs text-gray-500 mb-1">Color</span>
                     <input required className="input-field" value={variant.color} onChange={(e) => updateVariant(index, 'color', e.target.value)} />
                   </label>
-                  <label>
-                    <span className="block text-xs text-gray-500 mb-1">Size</span>
-                    <input required className="input-field" value={variant.size} onChange={(e) => updateVariant(index, 'size', e.target.value)} />
-                  </label>
+                  {variants.length > 1 && (
+                    <label>
+                      <span className="block text-xs text-olive-muted mb-1">Size</span>
+                      <input required className="input-field" value={variant.size} onChange={(e) => updateVariant(index, 'size', e.target.value)} />
+                    </label>
+                  )}
                   <label>
                     <span className="block text-xs text-gray-500 mb-1">Stock</span>
                     <input required min="0" type="number" className="input-field" value={variant.stock} onChange={(e) => updateVariant(index, 'stock', e.target.value)} />

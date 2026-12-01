@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
+import {
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  OneToMany,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { ShoppingCartItem } from '../../shopping-cart/entities/shoppingcart.entity';
 import { Payment } from '../../payment/entities/payment.entity';
 import { Order } from '../../orders/entities/order.entity';
@@ -29,6 +36,15 @@ export class User {
   address!: string;
   @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
   role!: UserRole;
+
+  @Column({ default: true })
+  isActive!: boolean;
+
+  @CreateDateColumn()
+  createdAt!: Date;
+
+  @UpdateDateColumn()
+  updatedAt!: Date;
 
   @Column({ nullable: true })
   profilePictureId!: string;
