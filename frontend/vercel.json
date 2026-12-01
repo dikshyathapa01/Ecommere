@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://onrender.com"
+      "destination": "https://ecommere-ogbg.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
